@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio de Emmanuel - Mi carrera y proyectos">
+    <title>Emmanuel | Portafolio</title>
+    
+    <!-- Estilos CSS (todo dentro del HTML para que sea fácil de copiar) -->
+    <style>
+        :root {
+            --color-principal: #00b4d8;
+            --color-secundario: #0077b6;
+            --color-texto: #f0f4f8;
+            --color-fondo: #0a1f2f;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, var(--color-fondo) 0%, #112233 100%);
+            color: var(--color-texto);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: rgba(10, 31, 47, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 180, 216, 0.2);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--color-principal);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--color-texto);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--color-principal);
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            background: linear-gradient(rgba(10, 31, 47, 0.7), rgba(10, 31, 47, 0.7)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            background: var(--color-principal);
+            color: #000;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 180, 216, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 180, 216, 0.4);
+        }
+        
+        section {
+            padding: 100px 5%;
+        }
+        
+        h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--color-principal);
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--color-principal);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .carrera {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 180, 216, 0.1);
+        }
+        
+        .proyectos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .proyecto-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .proyecto-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 180, 216, 0.3);
+        }
+        
+        .proyecto-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .proyecto-info {
+            padding: 20px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: #112233;
+            max-width: 800px;
+            width: 90%;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #00b4d8;
+        }
+        
+        video {
+            width: 100%;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animacion-texto {
+            animation: fadeInDown 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER / NAVEGACIÓN -->
+    <header>
+        <div class="logo">Emmanuel</div>
+        <nav>
+            <ul>
+                <li><a href="#carrera">Carrera</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <button onclick="toggleDarkMode()" style="background:none;border:none;color:white;font-size:1.5rem;cursor:pointer;">🌙</button>
+    </header>
+
+    <!-- HERO (Sección principal) -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="animacion-texto">¡Hola! Soy Emmanuel</h1>
+            <p class="animacion-texto">Desarrollador Web • Entusiasta de la tecnología</p>
+            <img src="https://picsum.photos/id/64/300/300" alt="Foto de perfil" style="border-radius:50%; width:200px; height:200px; object-fit:cover; margin:20px 0; border:6px solid #00b4d8; box-shadow:0 0 30px rgba(0,180,216,0.6);">
+            <br>
+            <a href="#proyectos" class="btn">Ver mis proyectos</a>
+        </div>
+    </section>
+
+    <!-- CARRERA -->
+    <section id="carrera">
+        <h2>Mi Carrera</h2>
+        <div class="carrera">
+            <h3>Formación y experiencia</h3>
+            <p>Estudiante de Ingeniería en Sistemas / Desarrollador Full Stack con 2 años de experiencia en proyectos personales y freelance.</p>
+            <ul style="margin-top:20px; font-size:1.1rem;">
+                <li>✅ 2024 - Actualmente: Desarrollador Web en [Tu empresa]</li>
+                <li>✅ 2023: Prácticas en [Otra empresa]</li>
+                <li>✅ Certificados: HTML, CSS, JavaScript, React (Coursera)</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" style="background:#112233;">
+        <h2>Mis Proyectos</h2>
+        <div class="proyectos-grid">
+            <!-- Proyecto 1 -->
+            <div class="proyecto-card" onclick="abrirModal(1)">
+                <img src="https://picsum.photos/id/1015/600/400" alt="Proyecto 1">
+                <div class="proyecto-info">
+                    <h3>Tienda Online</h3>
+                    <p>Una tienda completa con carrito y pagos simulados.</p>
+                    <small>Tecnologías: HTML, CSS, JS</small>
+                </div>
+            </div>
+            
+            <!-- Proyecto 2 -->
+            <div class="proyecto-card" onclick="abrirModal(2)">
+                <img src="https://picsum.photos/id/201/600/400" alt="Proyecto 2">
+                <div class="proyecto-info">
+                    <h3>App de Clima</h3>
+                    <p>Consulta el clima en tiempo real usando una API.</p>
+                    <small>Tecnologías: HTML, CSS, JS + API</small>
+                </div>
+            </div>
+            
+            <!-- Proyecto 3 -->
+            <div class="proyecto-card" onclick="abrirModal(3)">
+                <img src="https://picsum.photos/id/251/600/400" alt="Proyecto 3">
+                <div class="proyecto-info">
+                    <h3>Portafolio Interactivo</h3>
+                    <p>Este mismo sitio que estás viendo 😉</p>
+                    <small>Tecnologías: HTML + CSS + JavaScript</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL (Ventana emergente interactiva) -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">×</span>
+            <h2 id="modal-titulo"></h2>
+            <p id="modal-descripcion"></p>
+            <video id="modal-video" controls>
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny_320x180_10s_1MB.mp4" type="video/mp4">
+                Tu navegador no soporta video.
+            </video>
+            <p>Descripción completa del proyecto y lo que aprendí.</p>
+            <a href="#" id="modal-enlace" class="btn" target="_blank">Ver código en GitHub</a>
+        </div>
+    </div>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <h2>Contáctame</h2>
+        <form style="max-width:600px;margin:0 auto;background:rgba(255,255,255,0.1);padding:40px;border-radius:20px;" onsubmit="enviarFormulario(event)">
+            <input type="text" placeholder="Tu nombre" required style="width:100%;padding:15px;margin:10px 0;border-radius:10px;border:none;background:#223344;color:white;">
+            <input type="email" placeholder="Tu correo" required style="width:100%;padding:15px;margin:10px 0;border-radius:10px;border:none;background:#223344;color:white;">
+            <textarea placeholder="Mensaje..." rows="5" style="width:100%;padding:15px;margin:10px 0;border-radius:10px;border:none;background:#223344;color:white;"></textarea>
+            <button type="submit" class="btn" style="width:100%;">Enviar mensaje</button>
+        </form>
+    </section>
+
+    <footer style="text-align:center;padding:40px;background:#0a1f2f;">
+        <p>© 2026 Emmanuel • Hecho con ❤️ y mucho café</p>
+    </footer>
+
+    <!-- JavaScript para hacerla interactiva y dinámica -->
+    <script>
+        // Función para abrir el modal con información del proyecto
+        function abrirModal(id) {
+            const modal = document.getElementById('modal');
+            const titulo = document.getElementById('modal-titulo');
+            const descripcion = document.getElementById('modal-descripcion');
+            const video = document.getElementById('modal-video');
+            
+            if (id === 1) {
+                titulo.textContent = "Tienda Online";
+                descripcion.textContent = "Proyecto completo con carrito de compras, filtros y diseño responsive. ¡Mira el video demo!";
+                video.src = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny_320x180_10s_1MB.mp4";
+            } else if (id === 2) {
+                titulo.textContent = "App de Clima";
+                descripcion.textContent = "Usa la API de OpenWeather para mostrar clima en cualquier ciudad del mundo.";
+                video.src = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny_320x180_10s_1MB.mp4";
+            } else if (id === 3) {
+                titulo.textContent = "Portafolio Interactivo";
+                descripcion.textContent = "Este sitio que estás navegando. Incluye animaciones, modal y modo oscuro.";
+                video.src = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny_320x180_10s_1MB.mp4";
+            }
+            
+            modal.style.display = 'flex';
+            video.play(); // Reproduce el video automáticamente
+        }
+        
+        function cerrarModal() {
+            const modal = document.getElementById('modal');
+            const video = document.getElementById('modal-video');
+            modal.style.display = 'none';
+            video.pause(); // Pausa el video al cerrar
+        }
+        
+        // Formulario interactivo (simulado)
+        function enviarFormulario(e) {
+            e.preventDefault();
+            alert("¡Mensaje enviado! 🎉 (En un sitio real se enviaría por email)");
+            e.target.reset();
+        }
+        
+        // Modo oscuro / claro (interactividad extra)
+        function toggleDarkMode() {
+            const body = document.body;
+            if (body.style.background.includes('linear-gradient(135deg')) {
+                body.style.background = 'linear-gradient(135deg, #f0f4f8 0%, #e0e7ef 100%)';
+                body.style.color = '#112233';
+                document.querySelectorAll('a, h2').forEach(el => el.style.color = '#0077b6');
+            } else {
+                body.style.background = 'linear-gradient(135deg, #0a1f2f 0%, #112233 100%)';
+                body.style.color = '#f0f4f8';
+            }
+        }
+        
+        // Scroll suave al hacer clic en los enlaces del menú
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        console.log('%c✅ Página cargada correctamente. ¡Bienvenido a tu primer portafolio interactivo!', 'color:#00b4d8; font-size:16px;');
+    </script>
+</body>
+</html>
